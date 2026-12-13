@@ -149,8 +149,8 @@ void FNavigationController::BeginPan(const FVector2D& MousePosition)
 	// uncomment to debug the plane position
 
 	// save original POV informations
-	PanInvViewProjectionMatrix = Blend4RealUtils::GetActiveSceneView(ViewportClient)->ViewMatrices.
-		GetInvViewProjectionMatrix();
+	PanInvViewProjectionMatrix = Blend4RealUtils::GetClipToWorld(
+		Blend4RealUtils::GetActiveSceneView(ViewportClient)->ViewMatrices);
 	PanUnscaledViewRect = Scene->UnscaledViewRect;
 	Scene->DeprojectScreenToWorld(MousePosition, PanUnscaledViewRect, PanInvViewProjectionMatrix, RayOrigin,
 	                              RayDirection);
@@ -199,7 +199,7 @@ void FNavigationController::ReinitializePanAfterWrap(const FVector2D& NewMousePo
 	}
 
 	// Update projection matrix to current
-	PanInvViewProjectionMatrix = Scene->ViewMatrices.GetInvViewProjectionMatrix();
+	PanInvViewProjectionMatrix = Blend4RealUtils::GetClipToWorld(Scene->ViewMatrices);
 	PanUnscaledViewRect = Scene->UnscaledViewRect;
 
 	// Recalculate pan pivot based on new mouse position

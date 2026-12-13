@@ -6,6 +6,7 @@
 #include "InputCoreTypes.h"
 
 class FSceneView;
+struct FViewMatrices;
 class FEditorViewportClient;
 struct FHitResult;
 struct FCollisionQueryParams;
@@ -169,4 +170,9 @@ namespace Blend4RealUtils
 
 	/** Get the 3D hit point on a plane from mouse position */
 	FVector GetPlaneHit(const FVector& Normal, float Distance, FVector& RayOrigin, FVector& RayDirection);
+
+	/** UE 5.8 renamed the FViewMatrices getters; these keep one call for every supported engine version. */
+	const FMatrix& GetViewToClip(const FViewMatrices& ViewMatrices);
+	const FMatrix& GetWorldToClip(const FViewMatrices& ViewMatrices);
+	const FMatrix& GetClipToWorld(const FViewMatrices& ViewMatrices);
 }

@@ -878,7 +878,7 @@ void FTransformController::UpdateVisualization()
 		const float ViewportHeight = Scene->UnscaledViewRect.Height();
 		if (ViewportHeight > 0.0f)
 		{
-			const float ProjScaleY = Scene->ViewMatrices.GetProjectionMatrix().M[1][1];
+			const float ProjScaleY = Blend4RealUtils::GetViewToClip(Scene->ViewMatrices).M[1][1];
 			if (Scene->IsPerspectiveProjection())
 			{
 				const float Distance = FVector::Dist(Scene->ViewLocation, TransformPivot.GetLocation());
@@ -908,7 +908,7 @@ void FTransformController::UpdateVisualization()
 			constexpr float TargetScreenRadius = 80.0f;
 			float CircleRadius;
 			const float VpHeight = Scene->UnscaledViewRect.Height();
-			const float ProjScale = Scene->ViewMatrices.GetProjectionMatrix().M[1][1];
+			const float ProjScale = Blend4RealUtils::GetViewToClip(Scene->ViewMatrices).M[1][1];
 			if (Scene->IsPerspectiveProjection())
 			{
 				const float Dist = FVector::Dist(Scene->ViewLocation, Center);

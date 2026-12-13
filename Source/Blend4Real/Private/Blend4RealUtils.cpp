@@ -13,6 +13,8 @@
 #include "Framework/Application/SlateApplication.h"
 #include "Slate/SceneViewport.h"
 #include "Widgets/SViewport.h"
+#include "SceneView.h"
+#include "Misc/EngineVersionComparison.h"
 
 
 /** Segment-triangle intersection test. Adapted from MeshPaint's LegacySegmentTriangleIntersection. */
@@ -731,5 +733,32 @@ namespace Blend4RealUtils
 
 		const FPlane Plane(Normal.X, Normal.Y, Normal.Z, Distance);
 		return FMath::RayPlaneIntersection(RayOrigin, RayDirection, Plane);
+	}
+
+	const FMatrix& GetViewToClip(const FViewMatrices& ViewMatrices)
+	{
+#if UE_VERSION_NEWER_THAN_OR_EQUAL(5, 8, 0)
+		return ViewMatrices.GetViewToClip();
+#else
+		return ViewMatrices.GetProjectionMatrix();
+#endif
+	}
+
+	const FMatrix& GetWorldToClip(const FViewMatrices& ViewMatrices)
+	{
+#if UE_VERSION_NEWER_THAN_OR_EQUAL(5, 8, 0)
+		return ViewMatrices.GetWorldToClip();
+#else
+		return ViewMatrices.GetViewProjectionMatrix();
+#endif
+	}
+
+	const FMatrix& GetClipToWorld(const FViewMatrices& ViewMatrices)
+	{
+#if UE_VERSION_NEWER_THAN_OR_EQUAL(5, 8, 0)
+		return ViewMatrices.GetClipToWorld();
+#else
+		return ViewMatrices.GetInvViewProjectionMatrix();
+#endif
 	}
 }

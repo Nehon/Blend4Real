@@ -313,7 +313,7 @@ bool FPivotVisualizationController::ProjectWorldToViewport(const FVector& WorldP
 	const bool bResult = FSceneView::ProjectWorldToScreen(
 		WorldPosition,
 		ViewRect,
-		SceneView->ViewMatrices.GetViewProjectionMatrix(),
+		Blend4RealUtils::GetWorldToClip(SceneView->ViewMatrices),
 		OutViewportPosition
 	);
 
@@ -323,7 +323,7 @@ bool FPivotVisualizationController::ProjectWorldToViewport(const FVector& WorldP
 	}
 
 	// Check if the point is behind the camera
-	const FVector4 ClipSpacePos = SceneView->ViewMatrices.GetViewProjectionMatrix().TransformFVector4(FVector4(WorldPosition, 1.0f));
+	const FVector4 ClipSpacePos = Blend4RealUtils::GetWorldToClip(SceneView->ViewMatrices).TransformFVector4(FVector4(WorldPosition, 1.0f));
 	if (ClipSpacePos.W <= 0.0f)
 	{
 		return false;
